@@ -562,3 +562,113 @@ exports.changePassword = async (req, res) => {
         });
     });
 };
+// exports.forgotPassword = (req, res) => {
+
+// const { Phone, Pass, OTP } = req.body;
+
+// if (!Phone || !Pass || !OTP) {
+//     return res.status(200).json({
+//         massege: "Thieu thong tin"
+//     });
+// }
+
+// if (OTP !== "221133") {
+//     return res.status(200).json({
+//         massege: "OTP sai"
+//     });
+// }
+
+// let newPhone = Phone;
+
+// if (newPhone[0] === '0') {
+//     newPhone = newPhone.slice(1);
+// }
+
+// Account.getPhoneOTP(
+//     parseInt(newPhone),
+//     function (user) {
+
+//         if (!user) {
+//             return res.status(200).json({
+//                 massege: "Khong tim thay tai khoan"
+//             });
+//         }
+    
+//         Account.changePassword(
+//             user.Id,
+//             Pass,
+//             function (data) {
+
+//                 if (data === "Success") {
+//                     return res.status(200).json({
+//                         massege: "Thanh cong"
+//                     });
+//                 }
+
+//                 return res.status(200).json({
+//                     massege: "That bai"
+//                 });
+
+//             }
+//         );
+
+//     }
+// );
+
+// }
+
+exports.forgotPassword = (req, res) => {
+
+    const { Phone, Pass, OTP } = req.body;
+
+    if (!Phone || !Pass || !OTP) {
+        return res.status(200).json({
+            massege: "Thieu thong tin"
+        });
+    }
+
+    if (OTP !== "221133") {
+        return res.status(200).json({
+            massege: "OTP sai"
+        });
+    }
+
+    let newPhone = Phone;
+
+    if (newPhone[0] === '0') {
+        newPhone = newPhone.slice(1);
+    }
+
+    Account.getPhoneOTP(
+        parseInt(newPhone),
+        function (user) {
+
+            if (!user) {
+                return res.status(200).json({
+                    massege: "Khong tim thay tai khoan"
+                });
+            }
+
+            Account.changePassword(
+                user.Id,
+                Pass,
+                function (data) {
+
+                    if (data === "Success") {
+                        return res.status(200).json({
+                            massege: "Thanh cong"
+                        });
+                    }
+
+                    return res.status(200).json({
+                        massege: "That bai"
+                    });
+
+                }
+            );
+
+        }
+    );
+
+}
+

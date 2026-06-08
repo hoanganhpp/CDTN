@@ -172,39 +172,80 @@ const getPasswordById = async (Id, result) => {
 //         }
 //     );
 // };
-const login = async (Acc, Pass, result) => {
-    console.log("Login attempt with:", { Acc, Pass });
+// const login = async (Acc, Pass, result) => {
+//     console.log("Login attempt with:", { Acc, Pass });
 
-    db.query(
-        `SELECT Id, Pass FROM account WHERE Sdt=? AND Classify=?`,
-        [Acc, "user"],
-        async function (err, res) {
-            if (err) {
-                console.error("DB error:", err);
-                result(null);
+//     db.query(
+//         `SELECT Id, Pass FROM account WHERE Sdt=? AND Classify=?`,
+//         [Acc, "user"],
+//         async function (err, res) {
+//             if (err) {
+//                 console.error("DB error:", err);
+//                 result(null);
+//                 return;
+//             }
+
+//             if (res.length) {
+//                 console.log("Found user:", { id: res[0].Id, passHash: res[0].Pass });
+
+//                 try {
+//                     const isMatch = await bcrypt.compare(Pass, res[0].Pass);
+//                     console.log("Password comparison result:", isMatch);
+//                     if (isMatch) {
+//                         result(res[0]);
+//                         return;
+//                     }
+//                 } catch (error) {
+//                     console.error("Bcrypt error:", error);
+//                 }
+//             } else {
+//                 console.log("No user found with Sdt:", Acc);
+//             }
+
+//             result(null);
+//         }
+//     );
+// };
+const login = async (Acc, Pass, result) => {
+
+console.log("========== LOGIN ==========");
+console.log("Phone:", Acc);
+console.log("Pass nhập:", Pass);
+
+db.query(
+    `SELECT Id, Sdt, Pass FROM account WHERE Sdt=? AND Classify=?`,
+    [Acc, "user"],
+    async function (err, res) {
+
+        if (err) {
+            console.log("DB ERROR:", err);
+            result(null);
+            return;
+        }
+
+        console.log("DB RESULT:", res);
+
+        if (res.length) {
+
+            console.log("Hash DB:", res[0].Pass);
+
+            const isMatch = await bcrypt.compare(
+                Pass,
+                res[0].Pass
+            );
+
+            console.log("COMPARE:", isMatch);
+
+            if (isMatch) {
+                result(res[0]);
                 return;
             }
-
-            if (res.length) {
-                console.log("Found user:", { id: res[0].Id, passHash: res[0].Pass });
-
-                try {
-                    const isMatch = await bcrypt.compare(Pass, res[0].Pass);
-                    console.log("Password comparison result:", isMatch);
-                    if (isMatch) {
-                        result(res[0]);
-                        return;
-                    }
-                } catch (error) {
-                    console.error("Bcrypt error:", error);
-                }
-            } else {
-                console.log("No user found with Sdt:", Acc);
-            }
-
-            result(null);
         }
-    );
+
+        result(null);
+    }
+);
+
 };
 
 const loginAdmin = async (Acc, Pass, result) => {

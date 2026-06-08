@@ -38,6 +38,7 @@ const apiRoute = (app) => {
   router.post('/sendotpregister', checkAuth, UserController.sendOTPRegister)
   router.post('/verifyotp', checkAuth, UserController.verifyOTP)
   router.post('/verifyregister', checkAuth, UserController.verifyOTPRegister)
+ router.post('/forgotpassword', UserController.forgotPassword)
   router.post('/updatepassregister', checkPhone, UserController.updatePassRegister)
   router.post('/checkuser', UserController.checklogiUser)
 

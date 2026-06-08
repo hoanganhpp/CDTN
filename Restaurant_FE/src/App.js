@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { publicRoutes } from '~/Routes';
+import ForgotPassword from './pages/ForgotPassword';
 
 function App() {
   return (

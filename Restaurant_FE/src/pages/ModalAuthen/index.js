@@ -134,7 +134,7 @@ function App() {
                             <button type="submit">Đăng nhập</button>
                         </div>
                         <div className={cx("Modal_login_help")}>
-                            <span>Đăng nhập với SMS</span>
+                            <span onClick={() => navigate('/forgot-password')}>Quên mật khẩu?</span>
                         </div>
                         <div className={cx("Line_OR")}>
                             <span></span>

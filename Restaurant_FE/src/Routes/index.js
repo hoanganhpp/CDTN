@@ -27,6 +27,7 @@ import OrderCard from "~/pages/CardMobile";
 import BillMobileOrder from "~/pages/BillMobileOrder";
 import HomeOrder from "~/pages/HomeMobile";
 import DetaiProductMobileOrder from "~/pages/DetailProductOrder";
+import ForgotPassword from '../pages/ForgotPassword'
 const publicRoutes = [
     {path: '/admin', component: Dashboard, layout: AdminLayout ,},
     {path: '/admin/showtable', component: showTable, layout: AdminLayout, },
@@ -45,6 +46,7 @@ const publicRoutes = [
     // 
     {path: '/user', component: User, layout: PurchaseLayout ,},
     {path: '/login', component: ModalAuthen, layout: LoginLayout ,},
+    {path: '/forgot-password', component: ForgotPassword, layout: LoginLayout ,},
     {path: '/login/OTPAuthen', component: OTPAuthen, layout: LoginLayout ,},
     {path: '/purchase', component: Purchase, layout: PurchaseLayout ,},
     {path: '/purchase/detail/:IdBill', component: DetailBill, layout: PurchaseLayout ,},
